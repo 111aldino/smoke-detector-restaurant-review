@@ -16,7 +16,8 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 180, f"line is {len(LINE)} characters"
-    assert "\n" not in LINE
+    assert "\n" not in LINE and LINE == LINE.strip()
+    assert LINE.endswith("One star.")  # the review's verdict, last
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
